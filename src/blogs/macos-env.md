@@ -85,15 +85,16 @@ brew install --cask font-smiley-sans
 
 ## Git
 
-macOS 自带 git，但需要 PAT (Personal Access Token) 才能克隆私有仓库或推送
-
-- 标准做法：使用 GCM (Git Credential Manager)
+使用 SSH 进行仓库的拉取与推送
 
 ```shell
-brew install --cask git-credential-manager
+git config --global user.name "ErBWs"
+git config --global user.email "erbws@qq.com"
+
+ssh-keygen -t ed25519 -C "erbws@qq.com"
 ```
 
-- 懒人做法：从[官网](https://github.com/apps/desktop)下载 Github Desktop 并用网页登录，会自动 git config
+将 `~/.ssh/id_ed25519.pub` 的内容复制并粘贴在代码托管平台的 SSH Key 里
 
 ## 嵌入式
 
@@ -113,19 +114,22 @@ Flutter 分为原始仓库 [flutter / flutter](https://github.com/flutter/flutte
 
 ```shell
 git clone -b stable https://github.com/flutter/flutter.git
-
-# ~/.zshrc
-export PATH=~/dev/toolchains/flutter/bin:$PATH
 ```
 
 ### flutter_ohos 安装
 
 ```shell
-git clone -b oh-3.32.4-dev https://gitcode.com/openharmony-tpc/flutter_flutter.git flutter_ohos
+git clone -b oh-3.32.4-dev https://atomgit.com/CPF-Flutter/flutter_flutter.git flutter_ohos
+```
 
+### 添加到环境变量
+
+```shell
 # ~/.zshrc
-alias flutter_ohos="~/dev/toolchains/flutter_ohos/bin/flutter"
-alias dart_ohos="~/dev/toolchains/flutter_ohos/bin/dart"
+export FLUTTER=~/dev/toolchains/flutter
+export FLUTTER_OHOS=~/dev/toolchains/flutter_ohos
+export FLUTTER_HOME=$FLUTTER_OHOS
+export PATH=$FLUTTER_HOME/bin:$PATH
 ```
 
 ### 更新
@@ -138,10 +142,6 @@ flutter upgrade
 cd ~/dev/toolchains/flutter_ohos
 git pull origin
 ```
-
-> [!TIP] 为什么不用 fvm?
->
-> 我找不到用 fvm 的理由，IDEA 可以自己管理 flutter 依赖
 
 ## JDK
 
@@ -183,7 +183,7 @@ sudo xcodebuild -license
 
 > [!CAUTION]
 > 
-> 一定不要用[官网](https://cocoapods.org/)提供的 sudo gem install cocoapods
+> 一定不要用[官网](https://cocoapods.org/)提供的 `sudo gem install cocoapods`
 
 ```shell
 brew install cocoapods
