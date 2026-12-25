@@ -6,9 +6,12 @@ import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-i
 import footnote_plugin from 'markdown-it-footnote'
 
 export default defineConfig({
-  srcDir: "./src",
-  title: "ErBW_s",
-  head: [["link", { rel: "icon", href: "/favicon.ico" }]],
+  srcDir: './src',
+  title: 'ErBW_s',
+  head: [
+    ['link', { rel: 'icon', href: '/favicon.ico' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }]
+  ],
 
   markdown: {
     lineNumbers: true,
