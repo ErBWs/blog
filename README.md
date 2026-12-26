@@ -1,4 +1,4 @@
-# erbws.github.io
+# blogs
 
 个人博客网站，基于 VitePress / TypeScript / Vue。
 
