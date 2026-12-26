@@ -1,6 +1,0 @@
-{
-  "redirects": [
-    { "source": "erbws.cn", "destination": "blogs.erbws.cn", "statusCode": 301 },
-    { "source": "www.erbws.cn", "destination": "blogs.erbws.cn", "statusCode": 301 }
-  ]
-}
